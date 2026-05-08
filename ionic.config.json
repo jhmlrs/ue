@@ -1,0 +1,7 @@
+{
+  "name": "ues",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
