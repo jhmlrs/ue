@@ -1,0 +1,80 @@
+ @use 'tailwindcss';
+ion-toolbar{
+    --background: #1a1130;
+  --color: #f3ebfbf8;
+  box-shadow: 0px 0px 10px #040811;
+}
+ion-card {
+  --background: #ead6fff8;
+  --color: #271130;
+  box-shadow: 0px 0px 10px #060411;
+}
+
+ion-card-title {
+  --color: #271130;
+}
+
+ion-card-subtitle {
+  --color: #271130;
+}
+
+.aprobado { 
+  --background: #c9f9db;
+    --color: #0b2f16f8;
+    box-shadow: 0px 0px 10px #04140b;
+    border-radius: 5px;
+} 
+.reprobado { 
+  --background: #c39292;
+    --color: #2f0b0bf8;
+    box-shadow: 0px 0px 10px #140404;
+    border-radius: 5px;
+} 
+ion-textarea{
+  padding: 5px;
+}
+
+ion-button{
+      --background: #200c27;
+    --color: #eeddfff8;
+    width: 90px;
+    height: 40px;
+}
+
+@media screen and (max-width: 450px) {
+  ion-list{
+  display: grid;
+  grid-template-columns: 
+    repeat(
+      auto-fit,
+      minmax(100%, 1fr)
+    );
+    gap: 5px;
+}
+ion-card{
+  width: 100%;
+}
+}
+ion-card-header{
+    text-align: center;
+}
+@media screen and (max-width: 450px) {
+  ion-card{
+  width: 100%;
+}
+}
+@media (width >= 450px) {
+  ion-list{
+  display: grid;
+  grid-template-columns: 
+    repeat(
+      auto-fit,
+      minmax(400px, 1fr)
+    );
+    gap: 5px;
+}
+ion-card{
+  width: 400px;
+}
+}
+

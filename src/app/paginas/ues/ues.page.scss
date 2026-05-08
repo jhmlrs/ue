@@ -1,0 +1,40 @@
+.custom-select {
+  color: #3880ff;
+  font-weight: bold;
+  --padding-start: 10px;
+}
+
+ion-select::part(text) {
+  color: green;
+  font-style: italic;
+}
+
+ion-select::part(icon) {
+  color: #3880ff;
+  opacity: 1;
+}
+
+
+
+
+ion-datetime {
+  max-width: 100%;
+  --background: #e8ecff;
+  --background-rgb: 255, 241, 242;
+
+  border-radius: 5px;
+  box-shadow: rgba(var(--ion-color-rose-rgb), 0.3) 0px 10px 15px -3px;
+}
+
+ion-list{
+  padding: 10px;
+  height: 350px;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+  border: 1px solid rgb(36, 131, 168);
+  border-radius: 5px;
+}
+ion-item{
+  //border-bottom: 2px solid rgb(72, 16, 175);
+  border-radius: 5px;
+}

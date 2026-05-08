@@ -1,0 +1,90 @@
+<ion-header [translucent]="true">
+  <ion-toolbar style="text-align: center;">
+   <ion-buttons style="padding: 5px;" slot="start">
+      <ion-icon (click)="atras()" style=" font-size: 30px;" name="backspace-outline"></ion-icon>
+      
+    </ion-buttons>
+    <ion-title *ngIf="cargo=='profesor'" >CALENDARIO
+    </ion-title>
+    <ion-title *ngIf="cargo=='director'" >DIRECCIÓN
+    </ion-title>
+    
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content [fullscreen]="true">
+<div *ngIf="cargo=='profesor'">
+   <ion-datetime  show-adjacent-days="true" 
+[formatOptions]="{
+      time: { hour: '2-digit', minute: '2-digit' },
+      date: { day: '2-digit', month: 'long' },
+    }"
+(ionChange)="datet($event)"
+[isDateEnabled]="isWeekday"
+>
+  <span slot="title">Seleccione una fecha:</span>
+</ion-datetime>
+</div>
+ 
+<div style="padding: 10px;" *ngIf="cargo=='director'">
+  
+    <ion-item>
+      <ion-button size="small" (click)="reg_curso('ue','reg_cur')">
+  <ion-icon name="add-circle-outline"></ion-icon>
+  registrar
+</ion-button>
+      <ion-label style="text-align: center;font-size: 25px;">CURSOS</ion-label>
+   
+    </ion-item>
+<ion-list lines="inset">
+  <ion-item *ngFor="let i of cursos">
+  <ion-label>
+    <h1>{{i.curso}}</h1>
+    <h2 *ngFor="let m of i.tutor">ASESOR:{{i.tutor}}</h2>
+    <h3>MATERIAS:</h3>
+    <ul *ngFor="let m of i.materias">- {{m}}</ul>
+  </ion-label>
+  <ion-button style="height: 70px;" size="small" (click)="ver_curso(i,'ver_curso')">
+  <ion-icon name="reader-outline"></ion-icon>
+  ingresrar
+</ion-button>
+</ion-item>
+</ion-list>
+
+
+
+
+    <ion-item>
+      <ion-button size="small" (click)="reg_profe('ue','reg_prof')">
+  <ion-icon name="add-circle-outline"></ion-icon>
+  registrar
+</ion-button>
+      <ion-label style="text-align: center;font-size: 25px;">PROFESORES</ion-label>
+   
+    </ion-item>
+<ion-list lines="inset">
+  <ion-item *ngFor="let i of profes[0]">
+  <ion-label>
+    <h1>{{i.nombre}}</h1>
+    <h2>{{i.ci}}</h2>
+      <h3 *ngFor="let ind of i.ues"><h3 *ngIf="ind.cod_sie==cod_sie">Asesor: {{ind.curso_tutor}}</h3></h3>
+  </ion-label>
+   <ion-button size="small" (click)="ver_datos(i.ci,'ver_prof')">
+  <ion-icon name="reader-outline"></ion-icon>
+  ingresar
+</ion-button>
+</ion-item>
+</ion-list>
+
+</div>
+
+
+
+
+
+
+
+
+
+</ion-content>

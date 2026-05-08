@@ -1,0 +1,59 @@
+.unread-indicator {
+  background: rgb(118, 15, 15);
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 100%;
+
+  position: absolute;
+
+  inset-inline-start: 12px;
+  top: 12px;
+}
+
+.metadata-end-wrapper {
+  position: absolute;
+
+  inset-inline-end: 20px;
+
+  font-size: 1.5rem;
+
+  display: flex;
+  align-items: center;
+}
+
+
+.car{
+  display: grid;
+  grid-template-columns: 
+    repeat(
+      auto-fit,
+      minmax(300px, 1fr)
+    );
+    gap: 5px;
+}
+ion-card{
+  width: 300px;
+}
+
+ion-card {
+  --background: #eaf1ff;
+  --color: #101828;
+  box-shadow: 0px 0px 10px #000;
+}
+
+ion-card-title {
+  --color: #101828;
+}
+
+ion-card-subtitle {
+  --color: #101828;
+}
+
+
+@media screen and (max-width: 640px) {
+  ion-card{
+  width: 90%;
+}
+}

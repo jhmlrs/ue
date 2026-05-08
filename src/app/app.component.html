@@ -1,0 +1,36 @@
+<ion-app>
+  <ion-split-pane contentId="main-content">
+    
+    
+<ion-menu *ngIf="men != null" [type]="menuType" content-id="main-content">
+  <ion-header>
+    <ion-toolbar>
+      <ion-item style="padding: 5px;">
+  <ion-thumbnail slot="start">
+    <img style="border-radius: 5px;" alt="Silhouette of mountains" [src]="img" />
+  </ion-thumbnail>
+  <div style="display: block;
+    font-size: 12px;">
+
+  <ion-label>:{{nombre}}</ion-label>
+  <ion-label>:{{ci}}</ion-label>
+  <ion-button color="danger" (click)="salir()">Salir</ion-button>
+  </div>
+</ion-item>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content class="ion-padding">
+    @for (p of appPages; track p; let i = $index) {
+            <ion-menu-toggle auto-hide="false">
+              <ion-item routerDirection="root" [routerLink]="[p.url]" lines="none" detail="false" routerLinkActive="selected">
+                <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
+                <ion-label>{{ p.title }}</ion-label>
+              </ion-item>
+
+            </ion-menu-toggle>
+          }
+  </ion-content>
+</ion-menu>
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
+</ion-app>

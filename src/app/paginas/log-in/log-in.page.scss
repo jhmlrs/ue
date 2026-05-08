@@ -1,0 +1,36 @@
+ @use 'tailwindcss';
+#container {
+  position: relative;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+    justify-content: center;
+}
+
+#container strong {
+  font-size: 20px;
+  line-height: 26px;
+}
+
+#container p {
+  font-size: 16px;
+  line-height: 22px;
+  color: #8c8c8c;
+  margin: 0;
+}
+
+#container a {
+  text-decoration: none;
+}
+
+ion-alert.alert-wrapper.sc-ion-alert-md {
+  background: red;
+  color: rgb(123, 19, 19);
+  
+}
+ion-alert.im{
+  
+   width: 50px;
+}

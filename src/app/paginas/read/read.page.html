@@ -1,0 +1,241 @@
+<ion-header [translucent]="true">
+  <ion-toolbar style="text-align: center;">
+   <ion-buttons style="padding: 5px;" slot="start">
+      <ion-icon (click)="atras()" style=" font-size: 30px;" name="backspace-outline"></ion-icon>
+      
+    </ion-buttons>
+    <ion-title *ngIf="cod_bus=='reg_cur'">REGITRAR CURSO
+    </ion-title>
+    <ion-title *ngIf="cod_bus=='ver_curso'">{{cod_id}}
+    </ion-title>
+    <ion-title *ngIf="cod_bus=='reg_prof'">REGITRAR PROFESOR
+    </ion-title>
+    <ion-title *ngIf="cod_bus=='ver_prof'">PROFESOR
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" color="light">
+  <ion-list *ngIf="cod_bus=='reg_cur'" [inset]="true">
+    <ion-item style="border-bottom: 1px solid rgb(189, 83, 26);border-radius: 10px;">
+    <ion-select style="color: rgb(215, 95, 30);" label="Nivel:" [(ngModel)]="tipo" (ionChange)="onSelectionChange($event)" placeholder="Seleccione una etapa">
+      <ion-select-option *ngFor="let item of tipos" [value]="item">{{item}}</ion-select-option>
+    </ion-select>
+  </ion-item>
+    <ion-item style="border-bottom: 1px solid rgb(32, 164, 184);border-radius: 10px;">
+    <ion-select style="color: rgb(22, 166, 188);" label="Curso:" [(ngModel)]="curso"  placeholder="Seleccione un curso">
+      <ion-select-option *ngFor="let item of cursos" [value]="item">{{item}}</ion-select-option>
+    </ion-select>
+  </ion-item>
+  <ion-item style="border-bottom: 1px solid rgb(20, 164, 54);border-radius: 10px;">
+    <ion-select style="color: rgb(20, 184, 58);" label="Paralelo:" [(ngModel)]="paralelo"  placeholder="Seleccione un paralelo">
+      <ion-select-option *ngFor="let item of paralelos" [value]="item">{{item}}</ion-select-option>
+    </ion-select>
+  </ion-item>
+  <ion-item style="border-bottom: 1px solid rgb(9, 12, 197);border-radius: 10px;">
+    <ion-select [multiple]="true" style="color: rgb(215, 95, 30);" label="Asesor:" [(ngModel)]="asesor"  placeholder="Seleccione un asesor">
+      <ion-select-option *ngFor="let item of asesores" [value]="item.nombre">{{item.nombre}}</ion-select-option>
+    </ion-select>
+  </ion-item>
+     <ion-item style="border-bottom: 1px solid rgb(135, 15, 154);border-radius: 10px;">
+      <ion-input style="color: rgb(159, 32, 206)" label="Materias" [(ngModel)]="materia" placeholder="Ingrese la materia"></ion-input>
+      <ion-icon style="color: rgb(106, 18, 137);font-size: 2rem;" (click)="add(materia)" name="add-circle-outline">agregar materia</ion-icon>
+    </ion-item>
+      <ion-item style="border-bottom: 2px solid green;border-radius: 5px; padding: 10px;" [button]="true" detail="false" *ngFor="let m of materias">
+      <div class="unread-indicator-wrapper" slot="start">
+        <div class="unread-indicator"></div>
+      </div>
+        <ion-label style="color:brown">
+        <strong>{{m}}</strong>
+      </ion-label>
+      <div class="metadata-end-wrapper" slot="end">
+        <ion-icon style="color: rgb(211, 12, 12);" name="trash-outline" (click)="del(m)"></ion-icon>
+      </div>
+      
+
+    </ion-item>
+
+
+      <ion-button size="small" (click)="guardar()">
+       <ion-icon name="save-outline" ></ion-icon>
+        Guardar
+      </ion-button>
+  </ion-list>
+
+
+
+
+
+
+
+
+
+
+   <ion-list *ngIf="cod_bus=='reg_prof'" [inset]="true">
+    <ion-item style="border-bottom: 1px solid rgb(135, 15, 154);border-radius: 10px;">
+      <ion-input style="color: rgb(91, 16, 119)" label="C.I." [(ngModel)]="ci" placeholder="Ingrese el numero de carnet"></ion-input>
+    </ion-item>
+    <ion-item style="border-bottom: 1px solid rgb(135, 15, 154);border-radius: 10px;">
+      <ion-input style="color: rgb(159, 25, 25)" label="Nombre:" [(ngModel)]="nombre" placeholder="Ingrese el nombre"></ion-input>
+    </ion-item>
+    <ion-item style="border-bottom: 1px solid rgb(135, 15, 154);border-radius: 10px;">
+      <ion-input style="color: rgb(159, 25, 25)" label="Celular:" [(ngModel)]="celular" placeholder="Ingrese el numero de celular"></ion-input>
+    </ion-item>
+    
+    
+    <ion-item style="border-bottom: 1px solid rgb(32, 164, 184);border-radius: 10px;">
+    <ion-select style="color: rgb(18, 109, 123);" label="Curso asesor:" [(ngModel)]="curso_asesor" (ionChange)="onSelectionChange_asesor($event)" placeholder="Seleccione un curso para asignar">
+      <ion-select-option *ngFor="let item of cursos" [value]="item">{{item.curso}}</ion-select-option>
+    </ion-select>
+  </ion-item>
+    <br>
+  <div style="padding: 5px;border: 1px solid rgb(187, 60, 14);border-radius: 5px;">
+    <ion-item style="border-bottom: 1px solid rgb(32, 164, 184);border-radius: 10px;">
+    <ion-select style="color: rgb(17, 121, 22);" label="Curso:" (ionChange)="onSelectionChange1($event)" placeholder="Seleccione un curso">
+      <ion-select-option *ngFor="let item of cursos" [value]="item">{{item.curso}}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+   <ion-item style="border-bottom: 1px solid rgb(32, 184, 42);border-radius: 10px;">
+    <ion-select style="color: rgb(151, 21, 106);" label="Materia:" [(ngModel)]="materia"  placeholder="Seleccione una materia">
+      <ion-select-option *ngFor="let item of materias" [value]="item">{{item}}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+      <ion-button style="--background: green; border-radius: 5px;" size="small" (click)="asignar()">
+       <ion-icon name="add-circle-outline"></ion-icon>
+      </ion-button>
+  </div>
+    <ion-item style="border-bottom: 1px solid rgb(177, 32, 184);border-radius: 5px;" *ngFor="let item of asignatura">
+      <ion-label>{{item.curso}}</ion-label>
+      <ion-label>{{item.materia}}</ion-label>
+      <ion-button style="--background: red;" size="small" (click)="elim(item)">
+       <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+
+
+
+
+      <ion-button size="small" (click)="registrar()">
+       <ion-icon name="save-outline" ></ion-icon>
+        Guardar
+      </ion-button>
+  </ion-list>
+
+
+
+
+
+
+
+
+  <ion-list *ngIf="cod_bus=='ver_curso'" [inset]="true">
+   
+      
+    <ion-item>
+      <ion-label style="text-align: center;">ESTUDIANTES</ion-label>
+    </ion-item>
+      <ion-button id="present-alert" size="small" >
+      <ion-icon name="add-circle-outline"></ion-icon>
+        Registrar
+      </ion-button>
+
+<ion-alert
+  trigger="present-alert"
+  header="Registrar Estudiante"
+  [buttons]="alertButtons"
+  [inputs]="alertInputs"
+></ion-alert>
+
+
+  <ion-searchbar placeholder="Buscar por carnet del estudiante" (ionInput)="handleInput($event)"></ion-searchbar>
+
+    <div class="car">
+      <ion-card *ngFor="let it of results" style="padding: 5px;text-align: center;" >
+      
+  <ion-card-header>
+    <ion-card-title>ESTUDIANTE: {{it.nombre}}</ion-card-title>
+    <ion-card-subtitle>TUTOR: {{it.tutor}}</ion-card-subtitle>
+    <ion-card-subtitle>CELULAR TUTOR: {{it.celular_tutor}}</ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    <h3>CI ESTUDIANTE: {{it.ci}}</h3>
+    <h3>CI TUTOR: {{it.ci_tutor}}</h3>
+  </ion-card-content>
+  
+  <ion-button (click)="edit(it)" color="success" size="small">
+  <ion-icon name="enter-outline"></ion-icon>
+  Editar
+</ion-button>
+
+
+</ion-card>
+    </div>
+
+  </ion-list>
+
+
+
+
+
+
+
+
+
+
+
+  <ion-list *ngIf="cod_bus=='ver_prof'" [inset]="true">
+
+    <ion-item>
+      <ion-label>Pokémon Yellow</ion-label>
+    </ion-item>
+
+
+
+    <ion-item style="border-bottom: 1px solid rgb(189, 83, 26);border-radius: 10px;">
+    <ion-select style="color: rgb(215, 95, 30);" label="Nivel:" [(ngModel)]="tipo" (ionChange)="onSelectionChange($event)" placeholder="Seleccione una etapa">
+      <ion-select-option *ngFor="let item of tipos" [value]="item">{{item}}</ion-select-option>
+    </ion-select>
+  </ion-item>
+    <ion-item style="border-bottom: 1px solid rgb(32, 164, 184);border-radius: 10px;">
+    <ion-select style="color: rgb(22, 166, 188);" label="Curso:" [(ngModel)]="curso"  placeholder="Seleccione un curso">
+      <ion-select-option *ngFor="let item of cursos" [value]="item">{{item}}</ion-select-option>
+    </ion-select>
+  </ion-item>
+  <ion-item style="border-bottom: 1px solid rgb(20, 164, 54);border-radius: 10px;">
+    <ion-select style="color: rgb(20, 184, 58);" label="Paralelo:" [(ngModel)]="paralelo"  placeholder="Seleccione un paralelo">
+      <ion-select-option *ngFor="let item of paralelos" [value]="item">{{item}}</ion-select-option>
+    </ion-select>
+  </ion-item>
+  <ion-item style="border-bottom: 1px solid rgb(9, 12, 197);border-radius: 10px;">
+    <ion-select [multiple]="true" style="color: rgb(215, 95, 30);" label="Asesor:" [(ngModel)]="asesor"  placeholder="Seleccione un asesor">
+      <ion-select-option *ngFor="let item of asesores" [value]="item.nombre">{{item.nombre}}</ion-select-option>
+    </ion-select>
+  </ion-item>
+     <ion-item style="border-bottom: 1px solid rgb(135, 15, 154);border-radius: 10px;">
+      <ion-input style="color: rgb(159, 32, 206)" label="Materias" [(ngModel)]="materia" placeholder="Ingrese la materia"></ion-input>
+      <ion-icon style="color: rgb(106, 18, 137);font-size: 2rem;" (click)="add(materia)" name="add-circle-outline">agregar materia</ion-icon>
+    </ion-item>
+      <ion-item style="border-bottom: 2px solid green;border-radius: 5px; padding: 10px;" [button]="true" detail="false" *ngFor="let m of materias">
+      <div class="unread-indicator-wrapper" slot="start">
+        <div class="unread-indicator"></div>
+      </div>
+        <ion-label style="color:brown">
+        <strong>{{m}}</strong>
+      </ion-label>
+      <div class="metadata-end-wrapper" slot="end">
+        <ion-icon style="color: rgb(211, 12, 12);" name="trash-outline" (click)="del(m)"></ion-icon>
+      </div>
+      
+
+    </ion-item>
+
+
+      <ion-button size="small" (click)="guardar()">
+       <ion-icon name="save-outline" ></ion-icon>
+        Guardar
+      </ion-button>
+  </ion-list>
+</ion-content>

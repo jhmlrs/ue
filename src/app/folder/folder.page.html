@@ -1,0 +1,69 @@
+
+
+
+
+
+
+
+<ion-header [translucent]="true">
+  
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>{{ folder }}</ion-title>
+    
+  </ion-toolbar>
+</ion-header>
+
+<ion-content style="background-color: var(--color-gray-900);" [fullscreen]="true">
+  
+<div *ngIf="fun=='profesor' && folder=='Notificaciones'">
+
+ 
+
+
+  </div>
+
+
+
+
+
+  <div *ngIf="folder=='Gestión de notas' && fun=='profesor'">
+     
+
+
+<ion-list [inset]="true" style=" background: transparent;padding: 0;">
+    
+
+  
+
+    <ion-card *ngFor="let it of ues" style="padding: 5px;text-align: center;" >
+      
+    <img alt="" style="border-radius: 5px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuli3WucXE6h9BRPDFCRDofgvmPtBbAdRntA&s" />
+  
+  <ion-card-header>
+    <ion-card-title>U.E. {{it.ue}}</ion-card-title>
+    <ion-card-subtitle>SIE: {{it.cod_sie}}</ion-card-subtitle>
+    <ion-card-subtitle>CARGO: {{it.cargo}}</ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    {{it.direccion}}
+  </ion-card-content>
+  
+  <ion-button (click)="ingresar(it)" color="success" size="small">
+  <ion-icon name="enter-outline"></ion-icon>
+  Ingresar
+</ion-button>
+
+
+</ion-card>
+  </ion-list>
+
+
+
+  </div>
+
+
+</ion-content>

@@ -1,0 +1,93 @@
+
+      <ion-header [translucent]="true">
+  <ion-toolbar style="text-align: center;">
+   <ion-buttons style="padding: 5px;" slot="start">
+      <ion-icon (click)="atras()" style=" font-size: 30px;" name="backspace-outline"></ion-icon>
+      
+    </ion-buttons>
+    <ion-title >Notificación
+    </ion-title>
+    
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div style="padding: 5px;text-align: center;text-transform: uppercase;">
+    <h2 > U.E. {{ue}}
+    </h2>
+    <h3>Cod. SIE: {{cod_sie}}</h3>
+  </div>
+  <ion-item>
+    <ion-select style="padding: 5px;"
+    label="Cursos" 
+    [value]="sel"
+    label-placement="floating" 
+    fill="outline"
+    helperText="Curso seleccionado"
+    errorText="seleccione un curso"
+      placeholder="Seleccione un cursos"
+      (ionChange)="handleChange($event)"
+      >
+      <ion-select-option *ngFor="let curso of cursos" [value]="curso">{{ curso.curso }}, {{ curso.materia }}</ion-select-option>
+      
+    </ion-select>
+  </ion-item>
+  <hr><br>
+      <ion-button color="primary" (click)="notificar_todos()">Emviar a todos los padres</ion-button>
+
+  <ion-grid>
+  <ion-row class="cabe">
+    <ion-col size="1">N</ion-col>
+    <ion-col>Nombre</ion-col>
+    <ion-col>Notificar</ion-col>
+  </ion-row>
+  
+      <ion-row *ngFor="let es of estudiantes ; let i = index">
+    <ion-col size="1">{{i+1}}</ion-col>
+    <ion-col style="text-transform: uppercase;">{{es.nombre}}</ion-col>
+    <ion-col>
+      <ion-button [id]="'present-alert'+i"  color="success" (click)="notificar()">Emviar</ion-button>
+
+
+      <ion-alert
+  [trigger]="'present-alert'+i"
+  header="Notificar"
+  [buttons]="alertButtons"
+  [inputs]="alertInputs"
+  class="custom-alert"
+></ion-alert>
+
+
+
+      <ion-modal #modal [trigger]="'open-modal'+i" [enterAnimation]="enterAnimation" [leaveAnimation]="leaveAnimation">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Calificaciones</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="modal.dismiss()">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+      <ion-list style="padding: 5px;">
+        <hr>
+        <ion-item>
+          <ion-textarea label="Ingrese la nota"  labelPlacement="floating" fill="outline" placeholder="nota" ></ion-textarea>
+        </ion-item>
+        <hr>
+        <ion-item>         
+           <ion-textarea  style="height: 200px;"  label="Observaciones" labelPlacement="floating" fill="outline" placeholder="observaciones" ></ion-textarea>
+        </ion-item>
+            <ion-button style="position: relative;left: 30px;" (click)="confirm()" color="primary">guardar</ion-button>
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+
+    </ion-col>
+  </ion-row>
+</ion-grid>
+
+</ion-content>

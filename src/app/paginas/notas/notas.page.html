@@ -1,0 +1,40 @@
+<ion-header [translucent]="true">
+  <ion-toolbar style="text-align: center;">
+   <ion-buttons style="padding: 5px;" slot="start">
+      <ion-icon (click)="atras()" style=" font-size: 30px;" name="backspace-outline"></ion-icon>
+      
+    </ion-buttons>
+    <ion-title >UES
+    </ion-title>
+    
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content [fullscreen]="true">
+  <div style="text-align: center;padding: 10px;font-size: 30px;">
+   <ion-text color="medium">T</ion-text>
+   <ion-text color="danger">E</ion-text>
+   <ion-text color="success">M</ion-text>
+   <ion-text color="secondary">A</ion-text> 
+
+  </div>
+
+
+  <ion-list [inset]="true" style="border: 2px solid rgb(61, 175, 164);border-radius: 5px;">
+   <ion-item >
+     <ion-input style="color: blueviolet;" label="Actividad:" placeholder="Ingresa el nombre de la actividad"></ion-input>
+   </ion-item>
+   <ion-item>
+    <ion-select style="color: rgb(226, 122, 43);" label="Dimension:" placeholder="Saberes">
+      <ion-select-option value="SER">SER</ion-select-option>
+      <ion-select-option value="SABER">SABER</ion-select-option>
+      <ion-select-option value="HACER">HACER</ion-select-option>
+      <ion-select-option value="DECIDIR">DECIDIR</ion-select-option>
+    </ion-select>
+  </ion-item>
+   <ion-item>
+     <ion-input style="color: rgb(43, 202, 226);" label="Ponderacuón:" placeholder="puntos.."></ion-input>
+   </ion-item>
+  </ion-list>
+</ion-content>

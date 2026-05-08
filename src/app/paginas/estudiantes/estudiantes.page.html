@@ -1,0 +1,274 @@
+
+      <ion-header [translucent]="true">
+  <ion-toolbar style="text-align: center;">
+   <ion-buttons style="padding: 5px;" slot="start">
+      <ion-icon (click)="atras()" style=" font-size: 30px;" name="backspace-outline"></ion-icon>
+      
+    </ion-buttons>
+    <ion-title >Estudiantes
+    </ion-title>
+    
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  
+<div style="padding: 5px;text-align: center;text-transform: uppercase;">
+    <h2 > {{curso}}
+    </h2>
+    <h2>{{materia}}</h2>
+  </div>
+
+   <div style="text-align: center;padding: 10px;font-size: 30px;">
+   <ion-text color="medium">T</ion-text>
+   <ion-text color="danger">E</ion-text>
+   <ion-text color="success">M</ion-text>
+   <ion-text color="secondary">A</ion-text> 
+
+  </div>
+
+
+  <ion-list [inset]="true" style="border-bottom: 2px solid rgb(61, 175, 164);border-radius: 5px;">
+   <ion-item>
+    <ion-select style="color: rgb(43, 226, 61);border-bottom: 2px solid rgb(19, 148, 32);
+  padding: 10px;
+  border-radius: 10px;" label="Tipo de Actividad:" placeholder="seleccione una opción">
+      <ion-select-option value="SER">TRABAJO EN CLASE</ion-select-option>
+      <ion-select-option value="SABER">TRABAJO PARA LA CASA</ion-select-option>
+    </ion-select>
+  </ion-item>
+   <ion-item>
+    <ion-select style="color: rgb(226, 122, 43);border-bottom: 2px solid rgb(135, 70, 21);
+  padding: 10px;
+  border-radius: 10px;" label="Dimension:" placeholder="Saberes">
+      <ion-select-option value="SER">SER</ion-select-option>
+      <ion-select-option value="SABER">SABER</ion-select-option>
+      <ion-select-option value="HACER">HACER</ion-select-option>
+      <ion-select-option value="DECIDIR">DECIDIR</ion-select-option>
+    </ion-select>
+  </ion-item>
+  <ion-item >
+     <ion-input style="color: blueviolet;border-bottom: 2px solid rgb(88, 25, 147);
+  padding: 10px;
+  border-radius: 10px;" label="Actividad:" placeholder="Ingresa el nombre de la actividad"></ion-input>
+   </ion-item>
+   <ion-item>
+     <ion-input style="color: rgb(43, 202, 226);border-bottom: 2px solid rgb(30, 132, 147);
+  padding: 10px;
+  border-radius: 10px;" label="Ponderacuón:" placeholder="0.0"></ion-input>
+   </ion-item>
+  <div style="padding: 20px;">
+  <ion-searchbar placeholder="Buscar" (ionInput)="handleInput($event)"></ion-searchbar>
+  </div>
+  </ion-list>
+
+
+<br>
+  <hr>
+
+<ion-list style="padding: 20px;">
+  <ion-card *ngFor="let it of results" style="padding: 5px;left: -10px;" >
+      
+  <ion-card-header>
+    <ion-card-title>Nombre: {{it.nombre}}</ion-card-title>
+    <ion-card-subtitle>Ci: {{it.ci}}</ion-card-subtitle>
+    
+  </ion-card-header>
+  <br>
+  <ion-card-content>
+    <div  *ngFor="let i of it.notas_primer_trimestre">
+<ion-item  *ngIf="i.materia==materia" [ngClass]="{
+            'aprobado' : i.nota > 50,
+            'reprobado' : i.nota < 51
+         }">
+  <ion-label>
+    <h2>1er trimestre</h2>
+    <h3  >Calificación: {{i.nota}}</h3>
+    <h3>Observaciones: {{i.observaciones}}</h3>
+  </ion-label>
+  <ion-button id="open-modal" (click)="dd(it.notas_primer_trimestre,'notas_primer_trimestre',it.ci)"  size="small">
+  <ion-icon name="create-outline"></ion-icon>
+  Editar
+</ion-button>
+<ion-modal #modal trigger="open-modal" [enterAnimation]="enterAnimation" [leaveAnimation]="leaveAnimation">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Calificaciones</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="modal.dismiss()">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+
+
+      <ion-list style="padding: 5px;">
+        <hr>
+        <ion-item>
+          <ion-textarea label="Ingrese la nota"  labelPlacement="floating" fill="outline" placeholder="nota" [(ngModel)]="nota"></ion-textarea>
+        </ion-item>
+        <hr>
+        <ion-item>         
+           <ion-textarea  style="height: 200px;"  label="Observaciones" labelPlacement="floating" fill="outline" placeholder="observaciones" [(ngModel)]="observaciones"></ion-textarea>
+        </ion-item>
+        
+            <ion-button style="position: relative;left: 30px;" (click)="confirm()" color="primary">guardar</ion-button>
+          
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-item>
+    </div>
+    
+
+<div  *ngFor="let i of it.notas_segundo_trimestre">
+<ion-item *ngIf="i.materia==materia" [ngClass]="{
+            'aprobado' : i.nota > 50,
+            'reprobado' : i.nota < 51
+         }">
+  <ion-label>
+    <h2>2do trimestre</h2>
+    <h3>Calificación: {{i.nota}}</h3>
+    <h3>Observaciones: {{i.observaciones}}</h3>
+  </ion-label>
+  <ion-button id="open-modal1" (click)="dd(it.notas_segundo_trimestre,'notas_segundo_trimestre',it.ci)"  size="small">
+  <ion-icon name="create-outline"></ion-icon>
+  Editar
+</ion-button>
+<ion-modal #modal trigger="open-modal1" [enterAnimation]="enterAnimation" [leaveAnimation]="leaveAnimation">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Calificaciones</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="modal.dismiss()">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+
+
+      <ion-list style="padding: 5px;">
+        <hr>
+        <ion-item>
+          <ion-textarea label="Ingrese la nota"  labelPlacement="floating" fill="outline" placeholder="nota" [(ngModel)]="nota"></ion-textarea>
+        </ion-item>
+        <hr>
+        <ion-item>         
+           <ion-textarea style="height: 200px;" label="Observaciones" labelPlacement="floating" fill="outline" placeholder="observaciones" [(ngModel)]="observaciones"></ion-textarea>
+        </ion-item>
+        
+            <ion-button style="position: relative;left: 30px;" (click)="confirm()" color="primary">guardar</ion-button>
+          
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-item>
+</div>
+
+<div  *ngFor="let i of it.notas_tercer_trimestre">
+<ion-item *ngIf="i.materia==materia" [ngClass]="{
+            'aprobado' : i.nota > 50,
+            'reprobado' : i.nota < 51
+         }">
+  <ion-label>
+    <h2>3er trimestre</h2>
+    <h3>Calificación: {{i.nota}}</h3>
+    <h3>Observaciones: {{i.observaciones}}</h3>
+  </ion-label>
+  <ion-button id="open-modal2" (click)="dd(it.notas_tercer_trimestre,'notas_tercer_trimestre',it.ci)"  size="small">
+  <ion-icon name="create-outline"></ion-icon>
+  Editar
+</ion-button>
+<ion-modal #modal trigger="open-modal2" [enterAnimation]="enterAnimation" [leaveAnimation]="leaveAnimation">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Calificaciones</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="modal.dismiss()">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+
+
+      <ion-list style="padding: 5px;">
+        <hr>
+        <ion-item>
+          <ion-textarea label="Ingrese la nota"  labelPlacement="floating" fill="outline" placeholder="nota" [(ngModel)]="nota"></ion-textarea>
+        </ion-item>
+        <hr><br>
+        <ion-item>         
+           <ion-textarea style="height: 200px;" label="Observaciones" labelPlacement="floating" fill="outline" placeholder="observaciones" [(ngModel)]="observaciones"></ion-textarea>
+        </ion-item>
+        
+            <ion-button style="position: relative;left: 30px;" (click)="confirm()" color="primary">guardar</ion-button>
+          
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-item>
+</div>
+
+<div  *ngFor="let i of it.notas_final">
+<ion-item *ngIf="i.materia==materia" [ngClass]="{
+            'aprobado' : i.nota > 50,
+            'reprobado' : i.nota < 51
+         }">
+  <ion-label>
+    <h2>FINAL</h2>
+    <h3>Calificación: {{i.nota}}</h3>
+    <h3>Observaciones: {{i.observaciones}}</h3>
+  </ion-label>
+  <ion-button id="open-modal3" (click)="dd(it.notas_final,'notas_final',it.ci)"  size="small">
+  <ion-icon name="create-outline"></ion-icon>
+  Editar
+</ion-button>
+<ion-modal #modal trigger="open-modal3" [enterAnimation]="enterAnimation" [leaveAnimation]="leaveAnimation">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Calificaciones</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="modal.dismiss()">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+
+
+      <ion-list style="padding: 5px;">
+        <hr>
+        <ion-item>
+          <ion-textarea label="Ingrese la nota"  labelPlacement="floating" fill="outline" placeholder="nota" [(ngModel)]="nota"></ion-textarea>
+        </ion-item>
+        <hr>
+        <ion-item>         
+           <ion-textarea style="height: 200px;" label="Observaciones" labelPlacement="floating" fill="outline" placeholder="observaciones" [(ngModel)]="observaciones"></ion-textarea>
+        </ion-item>
+        
+            <ion-button style="position: relative;left: 30px;" (click)="confirm()" color="primary">guardar</ion-button>
+          
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-item>
+</div>
+  </ion-card-content>
+
+
+</ion-card>
+
+  </ion-list>
+  
+
+
+
+
+</ion-content>

@@ -1,0 +1,36 @@
+
+      <ion-header [translucent]="true">
+  <ion-toolbar>
+    
+    <ion-title>Cursos</ion-title>
+    <ion-buttons style="padding: 5px;" slot="start">
+      <ion-icon style=" font-size: 30px;" (click)="cancel()" name="backspace-outline"></ion-icon>
+      
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+
+
+
+  <ion-card *ngFor="let it of cursos" style="padding: 5px;" >
+      
+  <ion-card-header>
+    <ion-card-title>Curso: {{it.curso}}</ion-card-title>
+    <ion-card-subtitle>U.E. {{ue}}</ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    Materia: {{it.materia}}
+  </ion-card-content>
+  
+  <ion-button (click)="ingresar(it.curso,it.materia)" color="success" size="small">
+  <ion-icon name="enter-outline"></ion-icon>
+  Ingresar
+</ion-button>
+
+
+</ion-card>
+</ion-content>
